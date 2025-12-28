@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Headless WordPress with Next.js
 
-## Getting Started
+A production-ready Headless WordPress website built using **Next.js (App Router)** and **WPGraphQL**.
 
-First, run the development server:
+## 🚀 Tech Stack
+- WordPress (Backend CMS)
+- WPGraphQL
+- Advanced Custom Fields (ACF)
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🧠 Architecture Overview
+WordPress is used only as a **content backend**.  
+The frontend is fully decoupled and built in Next.js.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Flow:
+URL → Next.js Route → GraphQL Query → WordPress → JSON → UI
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📄 Features
+- Services listing page
+- Dynamic service detail pages using slug
+- Custom Post Type (Services)
+- ACF fields exposed via GraphQL
+- Server Components with async data fetching
+- SEO-friendly routing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Folder Structure
+# Headless WordPress with Next.js
 
-## Learn More
+A production-ready Headless WordPress website built using **Next.js (App Router)** and **WPGraphQL**.
 
-To learn more about Next.js, take a look at the following resources:
+## 🚀 Tech Stack
+- WordPress (Backend CMS)
+- WPGraphQL
+- Advanced Custom Fields (ACF)
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🧠 Architecture Overview
+WordPress is used only as a **content backend**.  
+The frontend is fully decoupled and built in Next.js.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Flow:
+URL → Next.js Route → GraphQL Query → WordPress → JSON → UI
 
-## Deploy on Vercel
+## 📄 Features
+- Services listing page
+- Dynamic service detail pages using slug
+- Custom Post Type (Services)
+- ACF fields exposed via GraphQL
+- Server Components with async data fetching
+- SEO-friendly routing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📁 Folder Structure
+src/
+├── app/
+│ ├── services/
+│ │ ├── page.tsx # Services listing
+│ │ └── [slug]/page.tsx # Single service page
+│ ├── layout.tsx
+│ └── page.tsx
+├── lib/
+│ ├── graphql.ts
+│ └── queries.ts
+├── types/
+│ └── service.ts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## 🔗 GraphQL
+Data is fetched using WPGraphQL with variables for dynamic routing.
+
+Example:
+```graphql
+query ServiceBySlug($slug: String!) {
+  serviceBy(slug: $slug) {
+    title
+    content
+    serviceDetails {
+      price
+      deliveryTime
+    }
+  }
+}
