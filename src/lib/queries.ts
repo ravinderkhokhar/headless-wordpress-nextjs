@@ -29,4 +29,45 @@ export const SERVICE_BY_SLUG_QUERY = `
     }
 `;
 
+export const NEWS_QUERY=`
+    query{
+        newsItems {
+            nodes{
+                title
+                slug
+                excerpt
+                content
+                newsDetails{
+                    subtitle
+                    source
+                    breakingNews
+                    sourcelink
+                }
+            }
+        }
+    }
+`;
+
+ 
+export const NEWS_BY_SLUG_QUERY = `
+    query NewsBySlug($slug: String!){
+        newsBy(slug: $slug){
+            title
+            slug
+            content
+            featuredImage {
+                node {
+                sourceUrl
+                }
+            }
+            newsDetails{
+                subtitle
+                breakingNews
+                source
+                sourcelink
+            }
+        }
+    }
+`;
+
 

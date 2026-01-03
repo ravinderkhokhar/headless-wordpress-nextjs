@@ -48,15 +48,3 @@ export default async function ServicePage({params}:Props) {
     );
 }
 
-/*export default async function ServicePage({params}:Props){
-    const {slug} = await params;
-    const data = await fetchGraphQL(SERVICE_BY_SLUG_QUERY,{
-        slug,
-    });
-    const service:Service= data.serviceBy;
-    return(
-        <main>
-            <h1>{service.title}</h1>
-        </main>
-    );
-}*/
